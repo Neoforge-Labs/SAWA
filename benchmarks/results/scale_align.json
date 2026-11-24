@@ -1,9 +1,9 @@
 {
   "stage": "align",
   "seed": 42,
-  "generated_at": "2026-08-17",
+  "generated_at": "2026-11-24",
   "host": {
-    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
     "machine": "arm64",
     "python": "3.13.12",
     "cpu_count": 8
@@ -11,50 +11,60 @@
   "measurements": [
     {
       "n_sequences": 100,
-      "wall_seconds": 0.011832333984784782,
-      "peak_mb": 95.375,
-      "throughput_per_sec": 8451.417964417686,
+      "wall_seconds": 0.07228145800036145,
+      "peak_mb": 90.359375,
+      "throughput_per_sec": 1383.4806707897333,
       "extras": {
-        "n_aligned": 100.0
+        "n_aligned": 100.0,
+        "n_queries": 100.0,
+        "divergence": 0.05
       }
     },
     {
       "n_sequences": 200,
-      "wall_seconds": 0.009868541965261102,
-      "peak_mb": 96.421875,
-      "throughput_per_sec": 20266.41835278535,
+      "wall_seconds": 0.13978920800036576,
+      "peak_mb": 90.625,
+      "throughput_per_sec": 1430.725610803065,
       "extras": {
-        "n_aligned": 200.0
+        "n_aligned": 200.0,
+        "n_queries": 200.0,
+        "divergence": 0.05
       }
     },
     {
       "n_sequences": 500,
-      "wall_seconds": 0.02269745897501707,
-      "peak_mb": 97.625,
-      "throughput_per_sec": 22028.897620229047,
+      "wall_seconds": 0.3517629999987548,
+      "peak_mb": 92.46875,
+      "throughput_per_sec": 1421.411575412337,
       "extras": {
-        "n_aligned": 500.0
+        "n_aligned": 500.0,
+        "n_queries": 500.0,
+        "divergence": 0.05
       }
     },
     {
       "n_sequences": 1000,
-      "wall_seconds": 0.04362308303825557,
-      "peak_mb": 97.625,
-      "throughput_per_sec": 22923.64340968388,
+      "wall_seconds": 0.6965312499996799,
+      "peak_mb": 94.0625,
+      "throughput_per_sec": 1435.6857642790035,
       "extras": {
-        "n_aligned": 1000.0
+        "n_aligned": 1000.0,
+        "n_queries": 1000.0,
+        "divergence": 0.05
       }
     },
     {
       "n_sequences": 2000,
-      "wall_seconds": 0.0880547920241952,
-      "peak_mb": 97.625,
-      "throughput_per_sec": 22713.13069992206,
+      "wall_seconds": 1.4077102089995606,
+      "peak_mb": 94.0625,
+      "throughput_per_sec": 1420.746960002067,
       "extras": {
-        "n_aligned": 2000.0
+        "n_aligned": 2000.0,
+        "n_queries": 2000.0,
+        "divergence": 0.05
       }
     }
   ],
   "schema_version": "0.1.0",
-  "notes": "aligner=mappy; synthetic JC69 sequences at pol length"
+  "notes": "aligner=mappy; queries derived from hxb2_pol.fasta by substitution at 5%; substitutions only, no indels or partial coverage"
 }
