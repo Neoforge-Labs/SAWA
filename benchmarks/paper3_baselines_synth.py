@@ -115,7 +115,13 @@ def evaluate_pair(
     corpus: SyntheticCorpus, *, strategy: SplitStrategy, seed: int
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Fit both baselines on the split, return per-subtype metrics."""
-    ds = build_fm_dataset(corpus.dr, corpus.curated, strategy=strategy, seed=seed)
+    ds = build_fm_dataset(
+        corpus.dr,
+        corpus.curated,
+        strategy=strategy,
+        seed=seed,
+        min_sequence_length=SEQ_LEN,
+    )
     train_seqs = ds.train["sequence"].to_list()
     train_y = ds.train["label_binary"].to_list()
     test_seqs = ds.test["sequence"].to_list()
