@@ -55,6 +55,35 @@ jobs:
              --sizes 100 200 500
              --out benchmarks/results/scale_cluster.json
 
+      # Committed here, before the per-paper benchmarks, and scoped to
+      # `scale_*`. It used to sit at the end of the job and add the whole
+      # results directory, which had two consequences. A per-paper benchmark
+      # that failed took the commit step down with it, so between 15 August
+      # and 29 December 2026 the scale results were recomputed every week and
+      # committed none of those weeks -- the README claimed a weekly refresh
+      # that had silently stopped, and the only evidence was a red badge
+      # beside a green one. And on the weeks it did run, it would have pushed
+      # regenerated per-paper numbers straight to main, which is the opposite
+      # of what the comments below ask for: a changed manuscript figure is
+      # reviewed, not pushed. Scale results are machine measurements of this
+      # machine and are safe to refresh unattended; manuscript numbers are
+      # not.
+      - name: Commit refreshed scale results
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -eu
+          git config user.name "hivdrwatch-bot"
+          git config user.email "hivdrwatch-bot@users.noreply.github.com"
+          git add benchmarks/results/scale_ingest.json \
+                  benchmarks/results/scale_align.json \
+                  benchmarks/results/scale_cluster.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(bench): refresh scale_* results
+
+          Automated via .github/workflows/benchmarks.yml"
+            git push
+          fi
+
       # Paper 2 synthetic-ground-truth causal-recovery benchmark.
       # Cited by paper2_causal/manuscript.qmd §Results — regressions
       # here mean the numbers in the manuscript would change on
@@ -73,21 +102,10 @@ jobs:
              --seed 42
              --out benchmarks/results/paper3_baselines_synth.json
 
-      - name: Commit updated benchmark results
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          set -eu
-          git config user.name "hivdrwatch-bot"
-          git config user.email "hivdrwatch-bot@users.noreply.github.com"
-          git add benchmarks/results/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(bench): refresh scale_* results
-
-          Automated via .github/workflows/benchmarks.yml"
-            git push
-          fi
-
+      # `always()` so a per-paper regression still leaves the numbers it
+      # measured downloadable for comparison. The job stays red either way.
       - name: Upload benchmark artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scale-results
