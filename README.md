@@ -3,7 +3,6 @@
 [![test](https://github.com/Neoforge-Labs/SAWA/actions/workflows/test.yml/badge.svg)](https://github.com/Neoforge-Labs/SAWA/actions/workflows/test.yml)
 [![benchmarks](https://github.com/Neoforge-Labs/SAWA/actions/workflows/benchmarks.yml/badge.svg)](https://github.com/Neoforge-Labs/SAWA/actions/workflows/benchmarks.yml)
 [![figures](https://github.com/Neoforge-Labs/SAWA/actions/workflows/figures.yml/badge.svg)](https://github.com/Neoforge-Labs/SAWA/actions/workflows/figures.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/downloads/)
 
@@ -23,10 +22,10 @@ Public-health teams, reference laboratories, and phylodynamics researchers need 
 
 - Treating **LANL Table exports and GenBank Entrez pulls as first-class ingest sources** with a shared canonical schema (versioned, DVC-tracked).
 - Calling resistance via the **Stanford HIVdb Sierra GraphQL API**, algorithm-version-pinned and locally cached so runs are fully reproducible — including offline.
-- Aligning to **HXB2 K03455 pol with `mappy`** (~700 seq/s in-process) so a full East-Africa cohort of ~25 k sequences aligns in under a minute on a laptop. Docker MAFFT `--add --keeplength` and Biopython fallbacks are available for cases requiring MSA-quality alignment.
+- Aligning to **HXB2 K03455 pol with `mappy`** at **~1,430 seq/s** measured against the committed HXB2 reference at 5 % divergence, 100 % alignment success (`benchmarks/results/scale_align.json`), so the 36,510-sequence curated cohort (`docs/evaluations/align-coverage.md`) aligns in about 26 seconds on a laptop. Docker MAFFT `--add --keeplength` and Biopython fallbacks are available for cases requiring MSA-quality alignment.
 - Building **per-subtype phylogenies with IQ-TREE 2 (GTR+F+I+G4) and TreeTime** molecular-clock scaling, plus **transmission-cluster detection with tn93 + connected-components at the standard 0.015 threshold** — the same conventions HIV-TRACE reviewers expect. Cluster parity vs HIV-TRACE is validated on simulated ground truth.
 - Emitting **every figure from a Marimo notebook** under `notebooks/`, so every claim in every paper maps to a code path.
-- Backing **every scalability claim with a benchmark script** under `benchmarks/` whose JSON results are checked into git and refreshed weekly by CI.
+- Backing **every scalability claim with a benchmark script** under `benchmarks/` whose JSON results are checked into git. The `scale_*` results are refreshed weekly by CI and committed by the workflow; the per-paper benchmarks are regenerated deliberately, because a changed manuscript number should be reviewed rather than pushed.
 
 The immediate deliverable is a tools paper (*Paper 1, Virus Evolution*, in preparation). Three sibling preprints — causal identification (`causal/`), foundation-model resistance benchmark (`foundation_models/`), KEMRI deployment case study (`deployments/kemri/`) — live in the same repository and cite the shared library.
 
@@ -133,7 +132,7 @@ The core Python package (`src/hivdrwatch/`) is organized by pipeline stage. Ever
 
 **Cross-cutting:**
 
-- `benchmarks/` — scale harness (`scale_ingest`, `scale_align`, `scale_cluster`). JSON checked into git, refreshed weekly by CI, feeds Fig 5.
+- `benchmarks/` — scale harness (`scale_ingest`, `scale_align`, `scale_cluster`). JSON checked into git, refreshed weekly by CI and committed by the workflow, feeds Fig 5.
 - `.github/workflows/` — `test.yml` (ruff + mypy + pytest on every PR), `benchmarks.yml` (weekly refresh with auto-commit), `figures.yml` (nightly figure regeneration).
 - `docker/` — pinned batch container images for MAFFT, tn93, IQ-TREE + TreeTime, HIV-TRACE.
 - `data/reference/` — canonical fixtures (HXB2 pol, Stanford DRM position table).
@@ -212,7 +211,7 @@ If you use SAWA in research, please cite it. On tagged releases a Zenodo DOI is 
   year         = 2026,
   publisher    = {Zenodo},
   version      = {v0.1.0-sawa},
-  doi          = {10.5281/zenodo.XXXXXXX},
+  note         = {Zenodo DOI not yet minted},
   url          = {https://github.com/Neoforge-Labs/SAWA}
 }
 ```
